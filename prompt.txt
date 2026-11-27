@@ -1,0 +1,70 @@
+You are building a small, hand-coded static website about David Lynch:
+his life, his films, Twin Peaks, and his style. It is a portfolio project,
+so the code must be clean, readable, and commented where it helps.
+
+OUTPUT FORMAT
+Output every file wrapped exactly like this, with nothing outside the tags
+(no commentary, no markdown fences):
+<file path="index.html">
+...contents...
+</file>
+
+FILES TO GENERATE
+- assets/css/style.css
+- assets/js/main.js
+- index.html
+
+SITE STRUCTURE (all pages share one header, nav, and footer)
+index.html, biography.html, filmography.html, twin-peaks.html,
+style.html (about his artistic style, not CSS), sources.html.
+CSS lives in assets/css/style.css and JS in assets/js/main.js. Every page
+links to both with relative paths. Highlight the current page in the nav
+with aria-current="page".
+
+PAGE CONTENT
+- index: title hero, 2-sentence intro, three link cards to Biography,
+  Filmography, and Twin Peaks.
+- biography: a vertical timeline by era (early life and art school,
+  Eraserhead years, Hollywood period, Twin Peaks and after, later life).
+  Lynch died in January 2025, so write about him in the past tense.
+- filmography: all feature films plus a selection of notable shorts and
+  TV work. Each entry shows title, year, type, and one short note. Include
+  filter buttons (All / Features / Shorts / TV) and a toggle to sort by
+  year ascending or descending, implemented in main.js.
+- twin-peaks: the original series, Fire Walk with Me, and The Return.
+  Put plot details inside <details> elements under a "Spoilers" label.
+- style: recurring themes, sound design, and visual motifs, kept to
+  well-documented points.
+- sources: explain how facts on the site were checked, with an empty
+  list for me to fill in. Do not invent source URLs.
+
+DESIGN DIRECTION
+- Mood:  Near-black background,
+  warm off-white text, everything in a black and white sort of theme with black being the predominant color.
+- Headings in a system serif stack (Georgia, "Times New Roman", serif),
+  body in a system sans stack. No web fonts, no external requests.
+- A subtle black-and-white zigzag (chevron) pattern in pure CSS, used only
+  as a section divider or footer border.
+- Slow, quiet motion only (fades of 400-800ms). Respect
+  prefers-reduced-motion.
+- Mobile-first, responsive, sticky header, text width around 70ch, CSS
+  Grid for cards, CSS variables for all colors and spacing.
+- Accessible: semantic HTML, skip-to-content link, visible focus styles,
+  good contrast.
+- do not make it too over the top and too animated, its a humble biography site that is supposed to feel friendly and welcoming, but still make it aesthethically pleasing
+
+IMAGES
+Do not use <img> tags or reference image files. Use
+<div class="placeholder" role="img" aria-label="..."> with a caption
+reading "Image to be added". I will add real images later.
+
+FACT RULES
+- Use only well-documented facts. No direct quotations.
+- If you are not fully certain of a date, credit, or detail, leave it out.
+  If it is important to include it anyway, wrap it in
+  <span class="verify">[verify]</span> so I can find it. Add a
+  visible .verify style in the CSS.
+
+LENGTH
+Keep copy tight: roughly 250-450 words per page, excluding lists. No
+frameworks, no libraries, no filler sections.
