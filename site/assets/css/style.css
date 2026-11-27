@@ -357,12 +357,46 @@ main {
 }
 
 .film {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-m);
   padding: var(--space-m) 0;
   border-top: 1px solid var(--color-line);
 }
 
 .film:last-child {
   border-bottom: 1px solid var(--color-line);
+}
+
+.film-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Figure on the right of each entry: film frame plus a short caption. */
+.film-figure {
+  flex: 0 0 auto;
+  width: 8rem;
+  margin: 0;
+}
+
+/* The film frame. Works for a placeholder div or an <img class="film-thumb">.
+   Any image is cropped to fill the frame (object-fit: cover) while keeping
+   its aspect ratio, so it is never stretched or squashed. */
+.film-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  background: #2a2a2a;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.film-figure figcaption {
+  line-height: 1.4;
 }
 
 .film h3 {
@@ -425,6 +459,41 @@ details p:last-child {
   margin-bottom: var(--space-s);
 }
 
+/* Spoiler paragraph with an image and caption on the right,
+   same layout as the filmography entries. */
+.spoiler-block {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-m);
+  padding: var(--space-m) 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.spoiler-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.spoiler-figure {
+  flex: 0 0 auto;
+  width: 8rem;
+  margin: 0;
+}
+
+.spoiler-figure figcaption {
+  line-height: 1.4;
+}
+
+.spoiler-block:last-child {
+  padding-bottom: var(--space-s);
+}
+
+.spoiler-block:last-child .spoiler-text {
+  margin-bottom: 0;
+}
+
 .spoiler-label {
   font-size: 0.75rem;
   letter-spacing: 0.08em;
@@ -441,6 +510,50 @@ details p:last-child {
 
 .plain-list li {
   margin-bottom: var(--space-s);
+}
+
+/* Recurring themes on the Style page: text with a film still beside it.
+   Same layout idea as the filmography entries. */
+.theme-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.theme {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-m);
+  margin-bottom: 0;
+  padding: var(--space-m) 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.theme:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.theme-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.theme-figure {
+  flex: 0 0 auto;
+  width: 8rem;
+  margin: 0;
+}
+
+.theme-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+}
+
+.theme-figure figcaption {
+  line-height: 1.4;
 }
 
 /* 10. Images -------------------------------------------------------------- */
@@ -533,5 +646,11 @@ figcaption {
 
   .header-inner {
     flex-wrap: nowrap;
+  }
+
+  .film-figure,
+  .spoiler-figure,
+  .theme-figure {
+    width: 14rem;
   }
 }

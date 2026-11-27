@@ -50,81 +50,176 @@
       <p id="film-status" class="lede" role="status" aria-live="polite" style="font-size:0.9rem;color:var(--color-muted)"></p>
 
       <!-- data-year and data-order drive sorting; data-type drives filtering -->
+      <!-- Each .film-thumb is a placeholder for a film frame. To add a real image,
+           replace the div with: <img class="film-thumb" src="..." alt="...">
+           (remove aria-hidden). The image is automatically cropped to fit the
+           frame while keeping its aspect ratio. Then edit the <figcaption>
+           beneath it to briefly describe what the image shows. -->
       <ul class="film-list" id="film-list">
         <li class="film" data-type="short" data-year="1967" data-order="1">
-          <h3>Six Men Getting Sick <span class="year">1967</span></h3>
-          <span class="type">Short</span>
-          <p>An early animated and sculptural short made while he was an art student.</p>
+          <div class="film-text">
+            <h3>Six Men Getting Sick <span class="year">1967</span></h3>
+            <span class="type">Short</span>
+            <p>An early animated and sculptural short made while he was an art student.</p>
+          </div>
+          <figure class="film-figure">
+            <div class="film-thumb" aria-hidden="true"></div>
+            <figcaption>Still from Six Men Getting Sick: add a short description of the image.</figcaption>
+          </figure>
         </li>
         <li class="film" data-type="short" data-year="1970" data-order="2">
-          <h3>The Alphabet <span class="year">1968</span></h3>
-          <span class="type">Short</span>
-          <p>A short mixing live action and animation, an early step toward his feature work.</p>
+          <div class="film-text">
+            <h3>The Alphabet <span class="year">1968</span></h3>
+            <span class="type">Short</span>
+            <p>A short mixing live action and animation, an early step toward his feature work.</p>
+          </div>
+          <figure class="film-figure">
+            <div class="film-thumb" aria-hidden="true"></div>
+            <figcaption>Still from The Alphabet: add a short description of the image.</figcaption>
+          </figure>
         </li>
         <li class="film" data-type="short" data-year="1970" data-order="3">
-          <h3>The Grandmother <span class="year">1970</span></h3>
-          <span class="type">Short</span>
-          <p>A short made with support from the American Film Institute, and a forerunner of his later style.</p>
+          <div class="film-text">
+            <h3>The Grandmother <span class="year">1970</span></h3>
+            <span class="type">Short</span>
+            <p>A short made with support from the American Film Institute, and a forerunner of his later style.</p>
+          </div>
+          <figure class="film-figure">
+            <div class="film-thumb" aria-hidden="true"></div>
+            <figcaption>Still from The Grandmother: add a short description of the image.</figcaption>
+          </figure>
         </li>
         <li class="film" data-type="feature" data-year="1977" data-order="4">
-          <h3>Eraserhead <span class="year">1977</span></h3>
-          <span class="type">Feature</span>
-          <p>His first feature, a black-and-white film that became a midnight-movie cult classic.</p>
+          <div class="film-text">
+            <h3>Eraserhead <span class="year">1977</span></h3>
+            <span class="type">Feature</span>
+            <p>His first feature, a black-and-white film that became a midnight-movie cult classic.</p>
+          </div>
+          <figure class="film-figure">
+            <div class="film-thumb" aria-hidden="true"></div>
+            <figcaption>Still from Eraserhead: add a short description of the image.</figcaption>
+          </figure>
         </li>
         <li class="film" data-type="feature" data-year="1980" data-order="5">
-          <h3>The Elephant Man <span class="year">1980</span></h3>
-          <span class="type">Feature</span>
-          <p>A period drama that brought him wide recognition and an Oscar nomination for directing.</p>
+          <div class="film-text">
+            <h3>The Elephant Man <span class="year">1980</span></h3>
+            <span class="type">Feature</span>
+            <p>A period drama that brought him wide recognition and an Oscar nomination for directing.</p>
+          </div>
+          <figure class="film-figure">
+            <div class="film-thumb" aria-hidden="true"></div>
+            <figcaption>Still from The Elephant Man: add a short description of the image.</figcaption>
+          </figure>
         </li>
         <li class="film" data-type="feature" data-year="1984" data-order="6">
-          <h3>Dune <span class="year">1984</span></h3>
-          <span class="type">Feature</span>
-          <p>A large-scale science-fiction adaptation that he was not satisfied with.</p>
+          <div class="film-text">
+            <h3>Dune <span class="year">1984</span></h3>
+            <span class="type">Feature</span>
+            <p>A large-scale science-fiction adaptation that he was not satisfied with.</p>
+          </div>
+          <figure class="film-figure">
+            <div class="film-thumb" aria-hidden="true"></div>
+            <figcaption>Still from Dune: add a short description of the image.</figcaption>
+          </figure>
         </li>
         <li class="film" data-type="feature" data-year="1986" data-order="7">
-          <h3>Blue Velvet <span class="year">1986</span></h3>
-          <span class="type">Feature</span>
-          <p>A mystery set in a seemingly ordinary small town, often seen as a career high point.</p>
+          <div class="film-text">
+            <h3>Blue Velvet <span class="year">1986</span></h3>
+            <span class="type">Feature</span>
+            <p>A mystery set in a seemingly ordinary small town, often seen as a career high point.</p>
+          </div>
+          <figure class="film-figure">
+            <div class="film-thumb" aria-hidden="true"></div>
+            <figcaption>Still from Blue Velvet: add a short description of the image.</figcaption>
+          </figure>
         </li>
         <li class="film" data-type="feature" data-year="1990" data-order="8">
-          <h3>Wild at Heart <span class="year">1990</span></h3>
-          <span class="type">Feature</span>
-          <p>A road movie that won the Palme d'Or at the Cannes Film Festival.</p>
+          <div class="film-text">
+            <h3>Wild at Heart <span class="year">1990</span></h3>
+            <span class="type">Feature</span>
+            <p>A road movie that won the Palme d'Or at the Cannes Film Festival.</p>
+          </div>
+          <figure class="film-figure">
+            <div class="film-thumb" aria-hidden="true"></div>
+            <figcaption>Still from Wild at Heart: add a short description of the image.</figcaption>
+          </figure>
         </li>
         <li class="film" data-type="tv" data-year="1990" data-order="9">
-          <h3>Twin Peaks <span class="year">1990&ndash;1991</span></h3>
-          <span class="type">TV</span>
-          <p>The ABC series he co-created with Mark Frost.</p>
+          <div class="film-text">
+            <h3>Twin Peaks <span class="year">1990&ndash;1991</span></h3>
+            <span class="type">TV</span>
+            <p>The ABC series he co-created with Mark Frost.</p>
+          </div>
+          <figure class="film-figure">
+            <div class="film-thumb" aria-hidden="true"></div>
+            <figcaption>Still from Twin Peaks: add a short description of the image.</figcaption>
+          </figure>
         </li>
         <li class="film" data-type="feature" data-year="1992" data-order="10">
-          <h3>Twin Peaks: Fire Walk with Me <span class="year">1992</span></h3>
-          <span class="type">Feature</span>
-          <p>A prequel film centered on the final days of Laura Palmer.</p>
+          <div class="film-text">
+            <h3>Twin Peaks: Fire Walk with Me <span class="year">1992</span></h3>
+            <span class="type">Feature</span>
+            <p>A prequel film centered on the final days of Laura Palmer.</p>
+          </div>
+          <figure class="film-figure">
+            <div class="film-thumb" aria-hidden="true"></div>
+            <figcaption>Still from Fire Walk with Me: add a short description of the image.</figcaption>
+          </figure>
         </li>
         <li class="film" data-type="feature" data-year="1997" data-order="11">
-          <h3>Lost Highway <span class="year">1997</span></h3>
-          <span class="type">Feature</span>
-          <p>A psychological thriller with a looping, dreamlike structure.</p>
+          <div class="film-text">
+            <h3>Lost Highway <span class="year">1997</span></h3>
+            <span class="type">Feature</span>
+            <p>A psychological thriller with a looping, dreamlike structure.</p>
+          </div>
+          <figure class="film-figure">
+            <div class="film-thumb" aria-hidden="true"></div>
+            <figcaption>Still from Lost Highway: add a short description of the image.</figcaption>
+          </figure>
         </li>
         <li class="film" data-type="feature" data-year="1999" data-order="12">
-          <h3>The Straight Story <span class="year">1999</span></h3>
-          <span class="type">Feature</span>
-          <p>A gentle, true-story-based drama about a man crossing the Midwest on a lawn tractor.</p>
+          <div class="film-text">
+            <h3>The Straight Story <span class="year">1999</span></h3>
+            <span class="type">Feature</span>
+            <p>A gentle, true-story-based drama about a man crossing the Midwest on a lawn tractor.</p>
+          </div>
+          <figure class="film-figure">
+            <div class="film-thumb" aria-hidden="true"></div>
+            <figcaption>Still from The Straight Story: add a short description of the image.</figcaption>
+          </figure>
         </li>
         <li class="film" data-type="feature" data-year="2001" data-order="13">
-          <h3>Mulholland Drive <span class="year">2001</span></h3>
-          <span class="type">Feature</span>
-          <p>A Hollywood mystery that began as a television pilot and earned him another Oscar nomination for directing.</p>
+          <div class="film-text">
+            <h3>Mulholland Drive <span class="year">2001</span></h3>
+            <span class="type">Feature</span>
+            <p>A Hollywood mystery that began as a television pilot and earned him another Oscar nomination for directing.</p>
+          </div>
+          <figure class="film-figure">
+            <div class="film-thumb" aria-hidden="true"></div>
+            <figcaption>Still from Mulholland Drive: main characters Diane and Rita.</figcaption>
+          </figure>
         </li>
         <li class="film" data-type="feature" data-year="2006" data-order="14">
-          <h3>Inland Empire <span class="year">2006</span></h3>
-          <span class="type">Feature</span>
-          <p>His last feature film, shot largely on consumer-grade digital video.</p>
+          <div class="film-text">
+            <h3>Inland Empire <span class="year">2006</span></h3>
+            <span class="type">Feature</span>
+            <p>His last feature film, shot largely on consumer-grade digital video.</p>
+          </div>
+          <figure class="film-figure">
+            <div class="film-thumb" aria-hidden="true"></div>
+            <figcaption>Still from Inland Empire: add a short description of the image.</figcaption>
+          </figure>
         </li>
         <li class="film" data-type="tv" data-year="2017" data-order="15">
-          <h3>Twin Peaks: The Return <span class="year">2017</span></h3>
-          <span class="type">TV</span>
-          <p>An eighteen-part continuation of the series, broadcast on Showtime.</p>
+          <div class="film-text">
+            <h3>Twin Peaks: The Return <span class="year">2017</span></h3>
+            <span class="type">TV</span>
+            <p>An eighteen-part continuation of the series, broadcast on Showtime.</p>
+          </div>
+          <figure class="film-figure">
+            <div class="film-thumb" aria-hidden="true"></div>
+            <figcaption>Still from Twin Peaks: The Return: add a short description of the image.</figcaption>
+          </figure>
         </li>
       </ul>
     </div>
