@@ -10,9 +10,15 @@ Output every file wrapped exactly like this, with nothing outside the tags
 </file>
 
 FILES TO GENERATE
+FILES TO GENERATE
 - assets/css/style.css
 - assets/js/main.js
 - index.html
+- biography.html
+- filmography.html
+- twin-peaks.html
+- style.html
+- sources.html
 
 SITE STRUCTURE (all pages share one header, nav, and footer)
 index.html, biography.html, filmography.html, twin-peaks.html,
@@ -35,8 +41,11 @@ PAGE CONTENT
   Put plot details inside <details> elements under a "Spoilers" label.
 - style: recurring themes, sound design, and visual motifs, kept to
   well-documented points.
-- sources: explain how facts on the site were checked, with an empty
-  list for me to fill in. Do not invent source URLs.
+- footer (all pages): a short plain line only, "David Lynch: a school
+  project", with a link to the sources page. No taglines or
+  "handwritten" wording.
+- sources: two sections, "Facts" and "Image credits", each with an
+  empty list for me to fill in. Do not invent source URLs.
 
 DESIGN DIRECTION
 - Mood:  Near-black background,
@@ -44,7 +53,6 @@ DESIGN DIRECTION
 - Headings in a system serif stack (Georgia, "Times New Roman", serif),
   body in a system sans stack. No web fonts, no external requests.
 - A subtle black-and-white zigzag (chevron) pattern in pure CSS, used only
-  as a section divider or footer border.
 - Slow, quiet motion only (fades of 400-800ms). Respect
   prefers-reduced-motion.
 - Mobile-first, responsive, sticky header, text width around 70ch, CSS
@@ -54,9 +62,26 @@ DESIGN DIRECTION
 - do not make it too over the top and too animated, its a humble biography site that is supposed to feel friendly and welcoming, but still make it aesthethically pleasing
 
 IMAGES
-Do not use <img> tags or reference image files. Use
-<div class="placeholder" role="img" aria-label="..."> with a caption
-reading "Image to be added". I will add real images later.
+Do not use <img> tags or reference image files. Where an image would fit
+the content, use this exact structure (about 8 images across the whole
+site, no more):
+
+<!-- IMAGE: what to look for, e.g. "portrait of David Lynch"
+     Save as: assets/images/portraits/david-lynch.jpg -->
+<figure class="photo">
+  <div class="placeholder" role="img" aria-label="short description">
+    <span>Image to be added</span>
+  </div>
+  <figcaption>
+    Short caption.
+    <span class="credit">Credit: [author], [license], via [source]</span>
+  </figcaption>
+</figure>
+
+Suggest only portraits, places, and people that are likely to have freely
+licensed photos. Do not suggest film stills or posters. Style .photo,
+.placeholder, figcaption, and .credit in the CSS (placeholder is a dark
+grey box with a fixed aspect ratio, the credit line is small and muted). I will replace them with real images later
 
 FACT RULES
 - Use only well-documented facts. No direct quotations.

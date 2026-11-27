@@ -7,6 +7,7 @@ load_dotenv()
 client = anthropic.Anthropic()
 
 OUT = Path("site")
+MAX_TOKENS = 50000  
 prompt = Path("prompt.txt").read_text(encoding="utf-8")
 
 # Show Claude files from earlier runs so new pages match them
@@ -23,14 +24,31 @@ if existing:
         "class names, header, and footer exactly:\n" + existing
     )
 
+# Confirm before spending anything
+worst = MAX_TOKENS * 10 / 1e6
+print(f"Prompt is about {len(prompt) // 4} tokens. Worst-case cost: ${worst:.2f}")
+if input("Run it? (y/n) ").strip().lower() != "y":
+    raise SystemExit("Cancelled, nothing spent.")
+
 with client.messages.stream(
     model="claude-sonnet-5-5",
-    max_tokens=32000,
+    max_tokens=MAX_TOKENS,
+    thinking={"type": "between_tools"},
     messages=[{"role": "user", "content": prompt}],
 ) as stream:
     msg = stream.get_final_message()
 
-text = msg.content[0].text
+# Print the cost and save the raw reply FIRST, so a later bug can't waste a paid run
+cost = msg.usage.input_tokens * 2 / 1e6 + msg.usage.output_tokens * 10 / 1e6
+
+print(f"Tokens in/out: {msg.usage.input_tokens} / {msg.usage.output_tokens}  (~${cost:.3f})")
+print("Stop reason:", msg.stop_reason)
+if msg.stop_reason == "max_tokens":
+    print("WARNING: output was cut off, so the last file may be incomplete.")
+
+text = "".join(block.text for block in msg.content if block.type == "text")
+Path("raw_response.txt").write_text(text, encoding="utf-8")
+
 files = re.findall(r'<file path="([^"]+)">\n?(.*?)\n?</file>', text, re.DOTALL)
 
 if not files:
@@ -47,6 +65,3 @@ for path, content in files:
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(content, encoding="utf-8")
     print("Saved", target)
-
-print("Stop reason:", msg.stop_reason)  # "max_tokens" = cut off
-print("Tokens in/out:", msg.usage.input_tokens, msg.usage.output_tokens)

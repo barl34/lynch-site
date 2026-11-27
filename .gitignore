@@ -1,3 +1,4 @@
 .env
 .venv/
 site_*.html
+raw_response.txt

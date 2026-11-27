@@ -1,0 +1,537 @@
+/* ==========================================================================
+   David Lynch: a school project
+   Single stylesheet for all pages.
+   Structure:
+     1. Variables
+     2. Reset and base
+     3. Layout helpers
+     4. Header and navigation
+     5. Hero and chevron pattern
+     6. Cards
+     7. Timeline
+     8. Filmography (filters, list)
+     9. Details / spoilers
+    10. Images (.photo, .placeholder)
+    11. Footer
+    12. Utilities (.verify)
+    13. Motion and reduced-motion
+   ========================================================================== */
+
+/* 1. Variables ------------------------------------------------------------ */
+:root {
+  /* Colors: near-black background, warm off-white text */
+  --color-bg: #0b0b0b;
+  --color-surface: #141414;
+  --color-surface-2: #1c1c1c;
+  --color-text: #ece6da;
+  --color-muted: #a39e93;
+  --color-line: #2c2c2c;
+  --color-accent: #f4efe4;
+  --color-focus: #ffffff;
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 3.5rem;
+
+  /* Type */
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Misc */
+  --measure: 70ch;
+  --radius: 4px;
+  --fade: 600ms;
+  --header-height: 3.5rem;
+}
+
+/* 2. Reset and base ------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Keeps anchored content from hiding behind the sticky header */
+  scroll-padding-top: calc(var(--header-height) + var(--space-m));
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-accent);
+  margin: 0 0 var(--space-m);
+}
+
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); letter-spacing: 0.01em; }
+h2 { font-size: clamp(1.4rem, 3.5vw, 1.9rem); margin-top: var(--space-l); }
+h3 { font-size: 1.2rem; }
+
+p { margin: 0 0 var(--space-m); }
+
+a {
+  color: var(--color-accent);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover { text-decoration-thickness: 2px; }
+
+/* Visible focus for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* 3. Layout helpers ------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 var(--space-m);
+}
+
+main {
+  flex: 1;
+  padding: var(--space-l) 0 var(--space-xl);
+}
+
+/* Keeps long-form text at a readable width */
+.prose {
+  max-width: var(--measure);
+}
+
+.page-title {
+  margin-top: var(--space-m);
+}
+
+.lede {
+  font-size: 1.15rem;
+  color: var(--color-text);
+}
+
+/* Skip link: hidden until focused */
+.skip-link {
+  position: absolute;
+  left: var(--space-m);
+  top: -4rem;
+  z-index: 100;
+  padding: var(--space-s) var(--space-m);
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--space-s);
+}
+
+/* 4. Header and navigation ------------------------------------------------ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s) var(--space-m);
+  min-height: var(--header-height);
+  padding-top: var(--space-s);
+  padding-bottom: var(--space-s);
+}
+
+.site-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--color-accent);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-m);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding: var(--space-xs) 0;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color var(--fade) ease, border-color var(--fade) ease;
+}
+
+.site-nav a:hover {
+  color: var(--color-accent);
+}
+
+/* Current page indicator */
+.site-nav a[aria-current="page"] {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+/* 5. Hero and chevron pattern --------------------------------------------- */
+.hero {
+  padding: var(--space-xl) 0 var(--space-l);
+}
+
+.hero h1 {
+  margin-bottom: var(--space-s);
+}
+
+.hero .subtitle {
+  font-family: var(--font-heading);
+  font-style: italic;
+  color: var(--color-muted);
+  margin-bottom: var(--space-l);
+}
+
+/*
+  Chevron (zigzag) pattern, pure CSS.
+  Used only as a thin decorative strip under the home hero.
+  Two opposing gradients build the black-and-white triangles.
+*/
+.chevron {
+  height: 1.5rem;
+  margin: var(--space-l) 0;
+  --chev-size: 1.5rem;
+  background:
+    linear-gradient(135deg, var(--color-bg) 25%, transparent 25%) calc(var(--chev-size) / -2) 0 / var(--chev-size) var(--chev-size),
+    linear-gradient(225deg, var(--color-bg) 25%, transparent 25%) calc(var(--chev-size) / -2) 0 / var(--chev-size) var(--chev-size),
+    linear-gradient(315deg, var(--color-bg) 25%, transparent 25%) 0 0 / var(--chev-size) var(--chev-size),
+    linear-gradient(45deg, var(--color-bg) 25%, var(--color-accent) 25%) 0 0 / var(--chev-size) var(--chev-size);
+  opacity: 0.85;
+}
+
+/* 6. Cards ---------------------------------------------------------------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-m);
+  margin-top: var(--space-l);
+}
+
+.card {
+  display: block;
+  padding: var(--space-l) var(--space-m);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background var(--fade) ease, border-color var(--fade) ease;
+}
+
+.card:hover {
+  background: var(--color-surface-2);
+  border-color: var(--color-muted);
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.4rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* 7. Timeline ------------------------------------------------------------- */
+.timeline {
+  list-style: none;
+  margin: var(--space-l) 0;
+  padding: 0 0 0 var(--space-l);
+  border-left: 1px solid var(--color-muted);
+  max-width: var(--measure);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: var(--space-l);
+}
+
+/* Dot on the vertical line */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--space-l) - 5px);
+  top: 0.6rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  border: 2px solid var(--color-accent);
+}
+
+.timeline-item h2 {
+  margin-top: 0;
+  margin-bottom: var(--space-xs);
+  font-size: 1.35rem;
+}
+
+.era {
+  display: block;
+  margin-bottom: var(--space-s);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* 8. Filmography ---------------------------------------------------------- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s) var(--space-l);
+  align-items: center;
+  margin: var(--space-l) 0 var(--space-m);
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+.btn {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: var(--space-xs) var(--space-m);
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background var(--fade) ease, color var(--fade) ease;
+}
+
+.btn:hover {
+  background: var(--color-surface-2);
+}
+
+.btn[aria-pressed="true"] {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border-color: var(--color-accent);
+}
+
+.film-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: var(--measure);
+}
+
+.film {
+  padding: var(--space-m) 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.film:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.film h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs) var(--space-s);
+  margin-bottom: var(--space-xs);
+}
+
+.film .year {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-muted);
+}
+
+.film .type {
+  display: inline-block;
+  margin-bottom: var(--space-xs);
+  padding: 0 var(--space-s);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+}
+
+.film p {
+  margin: 0;
+  color: var(--color-text);
+}
+
+/* Items hidden by the filter script */
+.film[hidden] {
+  display: none;
+}
+
+/* 9. Details / spoilers --------------------------------------------------- */
+details {
+  max-width: var(--measure);
+  margin: var(--space-m) 0;
+  padding: var(--space-s) var(--space-m);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+summary {
+  cursor: pointer;
+  padding: var(--space-xs) 0;
+  color: var(--color-accent);
+}
+
+details[open] summary {
+  margin-bottom: var(--space-s);
+}
+
+details p:last-child {
+  margin-bottom: var(--space-s);
+}
+
+.spoiler-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-right: var(--space-s);
+}
+
+/* Lists inside prose pages */
+.plain-list {
+  max-width: var(--measure);
+  padding-left: 1.2rem;
+}
+
+.plain-list li {
+  margin-bottom: var(--space-s);
+}
+
+/* 10. Images -------------------------------------------------------------- */
+.photo {
+  max-width: var(--measure);
+  margin: var(--space-l) 0;
+}
+
+/* Stand-in box until a real image is added */
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #2a2a2a;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+figcaption {
+  margin-top: var(--space-s);
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+.credit {
+  display: block;
+  margin-top: var(--space-xs);
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+/* 11. Footer -------------------------------------------------------------- */
+.site-footer {
+  padding: var(--space-l) 0;
+  border-top: 1px solid var(--color-line);
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* 12. Utilities ----------------------------------------------------------- */
+/* Marks details that still need checking. Search the HTML for "verify". */
+.verify {
+  padding: 0 var(--space-xs);
+  background: #f4efe4;
+  color: #0b0b0b;
+  font-size: 0.8em;
+  font-weight: 700;
+  border-radius: 2px;
+}
+
+/* 13. Motion -------------------------------------------------------------- */
+/* Gentle page fade-in; only applied when JS adds .js to <html> */
+.js main {
+  opacity: 0;
+  transition: opacity var(--fade) ease;
+}
+
+.js.is-ready main {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .js main { opacity: 1; }
+}
+
+/* Larger screens ---------------------------------------------------------- */
+@media (min-width: 40rem) {
+  .container { padding: 0 var(--space-l); }
+
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .header-inner {
+    flex-wrap: nowrap;
+  }
+}
