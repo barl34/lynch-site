@@ -709,3 +709,58 @@ figcaption {
   border-radius: var(--radius);
 }
 }
+
+/* Timeline entries: text with a small figure beside it (stacked on phones) */
+.timeline-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.timeline-text {
+  min-width: 0;
+}
+
+.timeline-figure {
+  width: 100%;
+  max-width: 20rem;
+  margin: 0;
+}
+
+.timeline-figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.timeline-figure figcaption {
+  line-height: 1.4;
+}
+
+@media (min-width: 40rem) {
+  /* Wider list so the text and the figure fit side by side */
+  .timeline {
+    max-width: none;
+  }
+
+  .timeline-item {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .timeline-text {
+    flex: 1 1 auto;
+  }
+
+  .timeline-figure {
+    flex: 0 0 14rem;
+    width: 14rem;
+  }
+}
