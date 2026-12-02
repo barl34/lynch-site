@@ -1,25 +1,4 @@
-/* ==========================================================================
-   David Lynch: a school project
-   Single stylesheet for all pages.
-   Structure:
-     1. Variables
-     2. Reset and base
-     3. Layout helpers
-     4. Header and navigation
-     5. Hero and chevron pattern
-     6. Cards
-     7. Timeline
-     8. Filmography (filters, list)
-     9. Details / spoilers
-    10. Images (.photo, .placeholder)
-    11. Footer
-    12. Utilities (.verify)
-    13. Motion and reduced-motion
-   ========================================================================== */
-
-/* 1. Variables ------------------------------------------------------------ */
 :root {
-  /* Colors: near-black background, warm off-white text */
   --color-bg: #0b0b0b;
   --color-surface: #141414;
   --color-surface-2: #1c1c1c;
@@ -29,25 +8,21 @@
   --color-accent: #f4efe4;
   --color-focus: #ffffff;
 
-  /* Spacing scale */
   --space-xs: 0.25rem;
   --space-s: 0.5rem;
   --space-m: 1rem;
   --space-l: 2rem;
   --space-xl: 3.5rem;
 
-  /* Type */
   --font-heading: Georgia, "Times New Roman", serif;
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
-  /* Misc */
   --measure: 70ch;
   --radius: 4px;
   --fade: 600ms;
   --header-height: 3.5rem;
 }
 
-/* 2. Reset and base ------------------------------------------------------- */
 *,
 *::before,
 *::after {
@@ -56,7 +31,6 @@
 
 html {
   scroll-behavior: smooth;
-  /* Keeps anchored content from hiding behind the sticky header */
   scroll-padding-top: calc(var(--header-height) + var(--space-m));
 }
 
@@ -82,11 +56,23 @@ h3 {
   margin: 0 0 var(--space-m);
 }
 
-h1 { font-size: clamp(2rem, 6vw, 3.25rem); letter-spacing: 0.01em; }
-h2 { font-size: clamp(1.4rem, 3.5vw, 1.9rem); margin-top: var(--space-l); }
-h3 { font-size: 1.2rem; }
+h1 {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  letter-spacing: 0.01em;
+}
 
-p { margin: 0 0 var(--space-m); }
+h2 {
+  font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+  margin-top: var(--space-l);
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+p {
+  margin: 0 0 var(--space-m);
+}
 
 a {
   color: var(--color-accent);
@@ -94,15 +80,15 @@ a {
   text-decoration-thickness: 1px;
 }
 
-a:hover { text-decoration-thickness: 2px; }
+a:hover {
+  text-decoration-thickness: 2px;
+}
 
-/* Visible focus for keyboard users */
 :focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
 
-/* 3. Layout helpers ------------------------------------------------------- */
 .container {
   width: 100%;
   max-width: 62rem;
@@ -115,7 +101,6 @@ main {
   padding: var(--space-l) 0 var(--space-xl);
 }
 
-/* Keeps long-form text at a readable width */
 .prose {
   max-width: var(--measure);
 }
@@ -129,7 +114,6 @@ main {
   color: var(--color-text);
 }
 
-/* Skip link: hidden until focused */
 .skip-link {
   position: absolute;
   left: var(--space-m);
@@ -146,7 +130,6 @@ main {
   top: var(--space-s);
 }
 
-/* 4. Header and navigation ------------------------------------------------ */
 .site-header {
   position: sticky;
   top: 0;
@@ -197,13 +180,11 @@ main {
   color: var(--color-accent);
 }
 
-/* Current page indicator */
 .site-nav a[aria-current="page"] {
   color: var(--color-accent);
   border-bottom-color: var(--color-accent);
 }
 
-/* 5. Hero and chevron pattern --------------------------------------------- */
 .hero {
   padding: var(--space-xl) 0 var(--space-l);
 }
@@ -219,11 +200,6 @@ main {
   margin-bottom: var(--space-l);
 }
 
-/*
-  Chevron (zigzag) pattern, pure CSS.
-  Used only as a thin decorative strip under the home hero.
-  Two opposing gradients build the black-and-white triangles.
-*/
 .chevron {
   height: 1.5rem;
   margin: var(--space-l) 0;
@@ -236,7 +212,6 @@ main {
   opacity: 0.85;
 }
 
-/* 6. Cards ---------------------------------------------------------------- */
 .card-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -270,12 +245,12 @@ main {
   color: var(--color-muted);
 }
 
-/* 7. Timeline ------------------------------------------------------------- */
 .timeline {
   list-style: none;
   margin: var(--space-l) 0;
   padding: 0 0 0 var(--space-l);
   border-left: 1px solid var(--color-muted);
+  max-width: none;
 }
 
 .timeline-item {
@@ -286,7 +261,6 @@ main {
   margin-bottom: var(--space-l);
 }
 
-/* Dot on the vertical line */
 .timeline-item::before {
   content: "";
   position: absolute;
@@ -302,15 +276,29 @@ main {
 .timeline-text {
   flex: 1 1 auto;
   min-width: 0;
-  max-width: var(--measure);
 }
 
-/* Picture on the right of each entry, with room for a caption and credit.
-   Stacks under the text on narrow screens. */
 .timeline-figure {
   flex: 0 0 auto;
   width: 100%;
+  max-width: 20rem;
   margin: 0;
+}
+
+.timeline-figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.timeline-figure figcaption {
+  line-height: 1.4;
 }
 
 .timeline-item h2 {
@@ -328,7 +316,6 @@ main {
   color: var(--color-muted);
 }
 
-/* 8. Filmography ---------------------------------------------------------- */
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -390,16 +377,12 @@ main {
   min-width: 0;
 }
 
-/* Figure on the right of each entry: film frame plus a short caption. */
 .film-figure {
   flex: 0 0 auto;
   width: 8rem;
   margin: 0;
 }
 
-/* The film frame. Works for a placeholder div or an <img class="film-thumb">.
-   Any image is cropped to fill the frame (object-fit: cover) while keeping
-   its aspect ratio, so it is never stretched or squashed. */
 .film-thumb {
   display: block;
   width: 100%;
@@ -446,12 +429,10 @@ main {
   color: var(--color-text);
 }
 
-/* Items hidden by the filter script */
 .film[hidden] {
   display: none;
 }
 
-/* 9. Details / spoilers --------------------------------------------------- */
 details {
   max-width: var(--measure);
   margin: var(--space-m) 0;
@@ -475,8 +456,6 @@ details p:last-child {
   margin-bottom: var(--space-s);
 }
 
-/* Spoiler paragraph with an image and caption on the right,
-   same layout as the filmography entries. */
 .spoiler-block {
   display: flex;
   align-items: flex-start;
@@ -518,7 +497,6 @@ details p:last-child {
   margin-right: var(--space-s);
 }
 
-/* Lists inside prose pages */
 .plain-list {
   max-width: var(--measure);
   padding-left: 1.2rem;
@@ -528,8 +506,6 @@ details p:last-child {
   margin-bottom: var(--space-s);
 }
 
-/* Recurring themes on the Style page: text with a film still beside it.
-   Same layout idea as the filmography entries. */
 .theme-list {
   list-style: none;
   padding-left: 0;
@@ -572,13 +548,11 @@ details p:last-child {
   line-height: 1.4;
 }
 
-/* 10. Images -------------------------------------------------------------- */
 .photo {
   max-width: var(--measure);
   margin: var(--space-l) 0;
 }
 
-/* Stand-in box until a real image is added */
 .placeholder {
   display: flex;
   align-items: center;
@@ -615,7 +589,6 @@ figcaption {
   color: var(--color-muted);
 }
 
-/* 11. Footer -------------------------------------------------------------- */
 .site-footer {
   padding: var(--space-l) 0;
   border-top: 1px solid var(--color-line);
@@ -627,8 +600,6 @@ figcaption {
   margin: 0;
 }
 
-/* 12. Utilities ----------------------------------------------------------- */
-/* Marks details that still need checking. Search the HTML for "verify". */
 .verify {
   padding: 0 var(--space-xs);
   background: #f4efe4;
@@ -638,8 +609,6 @@ figcaption {
   border-radius: 2px;
 }
 
-/* 13. Motion -------------------------------------------------------------- */
-/* Gentle page fade-in; only applied when JS adds .js to <html> */
 .js main {
   opacity: 0;
   transition: opacity var(--fade) ease;
@@ -650,7 +619,9 @@ figcaption {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
 
   *,
   *::before,
@@ -659,12 +630,15 @@ figcaption {
     animation-duration: 0.01ms !important;
   }
 
-  .js main { opacity: 1; }
+  .js main {
+    opacity: 1;
+  }
 }
 
-/* Larger screens ---------------------------------------------------------- */
 @media (min-width: 40rem) {
-  .container { padding: 0 var(--space-l); }
+  .container {
+    padding: 0 var(--space-l);
+  }
 
   .card-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -678,75 +652,6 @@ figcaption {
   .spoiler-figure,
   .theme-figure {
     width: 14rem;
-  }
-
-  /* Biography timeline: text on the left, larger picture on the right */
-  .timeline-item {
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--space-l);
-  }
-
-  .timeline-figure {
-    width: 20rem;
-  }
-
-  .timeline-figure {
-  width: 100%;
-  max-width: 24rem;   /* the figure's maximum width; change to taste */
-  margin: var(--space-m) 0;
-}
-
-.timeline-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: center;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius);
-}
-}
-
-/* Timeline entries: text with a small figure beside it (stacked on phones) */
-.timeline-item {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-m);
-}
-
-.timeline-text {
-  min-width: 0;
-}
-
-.timeline-figure {
-  width: 100%;
-  max-width: 20rem;
-  margin: 0;
-}
-
-.timeline-figure img {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: center;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius);
-}
-
-.timeline-figure figcaption {
-  line-height: 1.4;
-}
-
-@media (min-width: 40rem) {
-  /* Wider list so the text and the figure fit side by side */
-  .timeline {
-    max-width: none;
   }
 
   .timeline-item {
