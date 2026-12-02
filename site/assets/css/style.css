@@ -276,11 +276,13 @@ main {
   margin: var(--space-l) 0;
   padding: 0 0 0 var(--space-l);
   border-left: 1px solid var(--color-muted);
-  max-width: var(--measure);
 }
 
 .timeline-item {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
   margin-bottom: var(--space-l);
 }
 
@@ -295,6 +297,20 @@ main {
   border-radius: 50%;
   background: var(--color-bg);
   border: 2px solid var(--color-accent);
+}
+
+.timeline-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: var(--measure);
+}
+
+/* Picture on the right of each entry, with room for a caption and credit.
+   Stacks under the text on narrow screens. */
+.timeline-figure {
+  flex: 0 0 auto;
+  width: 100%;
+  margin: 0;
 }
 
 .timeline-item h2 {
@@ -576,6 +592,16 @@ details p:last-child {
   font-size: 0.9rem;
 }
 
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
 figcaption {
   margin-top: var(--space-s);
   font-size: 0.9rem;
@@ -653,4 +679,33 @@ figcaption {
   .theme-figure {
     width: 14rem;
   }
+
+  /* Biography timeline: text on the left, larger picture on the right */
+  .timeline-item {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-l);
+  }
+
+  .timeline-figure {
+    width: 20rem;
+  }
+
+  .timeline-figure {
+  width: 100%;
+  max-width: 24rem;   /* the figure's maximum width; change to taste */
+  margin: var(--space-m) 0;
+}
+
+.timeline-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
 }
